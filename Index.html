@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعي</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f8e8ee;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    transition: background-color 0.5s;
+  }
+  .container {
+    padding-top: 100px;
+  }
+  h1 {
+    color: #4a235a;
+    font-size: 32px;
+  }
+  p {
+    color: #666;
+    font-size: 18px;
+  }
+  button {
+    background-color: #6a1b9a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #4a148c;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="title">❤️ أهلاً بيكم في موقعي</h1>
+  <p id="subtitle">مرحبا بكم في مشروعي التفاعلي</p>
+
+  <button onclick="translatePage()">ترجمة</button>
+  <button onclick="changeColor()">تغيير اللون</button>
+</div>
+
+<script>
+  let isArabic = true;
+  let colors = ["#f8e8ee", "#e8f5e9", "#e3f2fd", "#fff3e0", "#f3e5f5"];
+  let colorIndex = 0;
+
+  function translatePage() {
+    if (isArabic) {
+      document.getElementById("title").innerText = "❤️ Welcome to my website";
+      document.getElementById("subtitle").innerText = "Welcome to my interactive project";
+      isArabic = false;
+    } else {
+      document.getElementById("title").innerText = "❤️ أهلاً بيكم في موقعي";
+      document.getElementById("subtitle").innerText = "مرحبا بكم في مشروعي التفاعلي";
+      isArabic = true;
+    }
+  }
+
+  function changeColor() {
+    colorIndex = (colorIndex + 1) % colors.length;
+    document.body.style.backgroundColor = colors[colorIndex];
+  }
+</script>
+
+</body>
+</html>
